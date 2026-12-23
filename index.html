@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101714"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Birikimim"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>Birikimim</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1411;--panel:#18211c;--line:#2a382f;--muted:#9aaba0;--gold:#e5bd68;--white:#f5f5ef;--green:#a5d6ad}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#28382d 0,#0e1411 55%);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));max-width:600px;margin-inline:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:24px 2px 18px}.brand{font-size:13px;letter-spacing:2.4px;color:var(--gold);font-weight:800}.sub{font-size:12px;color:var(--muted);margin-top:5px}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 10px;font-size:11px;color:var(--green)}.hero{background:linear-gradient(145deg,#26372b,#18231c);border:1px solid #35483a;border-radius:23px;padding:20px;margin-bottom:16px;box-shadow:0 16px 40px #0004}.eyebrow{font-size:11px;color:#b5c3b8;letter-spacing:1.5px;text-transform:uppercase}.total{font-size:34px;font-weight:750;letter-spacing:-1.2px;margin:8px 0 5px}.meta{font-size:11px;color:#b2c0b5}.section{font-size:12px;letter-spacing:1.4px;color:var(--gold);font-weight:750;margin:22px 4px 10px;text-transform:uppercase}.card{background:#17201b;border:1px solid var(--line);border-radius:18px;padding:5px 15px}.item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #29352e}.item:last-child{border:0}.coin{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:#302a1c;color:var(--gold);font-size:12px;font-weight:800;flex:none}.details{flex:1;min-width:0}.name{font-size:14px;font-weight:650}.price{font-size:11px;color:var(--muted);margin-top:4px}.qty{width:90px;text-align:right;background:#0f1712;border:1px solid #34443a;border-radius:10px;color:white;padding:11px 9px;font-size:16px;outline:none}.qty:focus{border-color:var(--gold)}.currency .coin{background:#1e3027;color:var(--green)}.btn{width:100%;border:0;border-radius:15px;background:linear-gradient(100deg,#e6c575,#c99b43);color:#17170f;font-weight:800;font-size:16px;padding:16px;margin:18px 0 10px;box-shadow:0 8px 24px #0004}.btn:disabled{opacity:.6}.result{background:#18221c;border:1px solid var(--line);border-radius:18px;padding:15px;margin-top:10px;display:none}.rrow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #29352e;font-size:13px}.rrow:last-child{border:0}.rrow span:last-child{font-weight:700;font-variant-numeric:tabular-nums}.grand{color:var(--gold);font-size:16px;font-weight:800}.note{font-size:10px;line-height:1.5;color:#84958a;margin:15px 4px}.source{display:block;color:#d8bd7e;font-size:11px;margin:10px 4px;text-decoration:underline}.status{font-size:11px;color:var(--muted);text-align:center;margin:12px}.foot{text-align:center;color:#68776d;font-size:10px;margin-top:18px}
+</style></head>
+<body>
+<header class="top"><div><div class="brand">◆ BİRİKİMİM</div><div class="sub">Varlık takip ve hesaplama</div></div><div class="pill">● Kişisel portföy</div></header>
+<section class="hero"><div class="eyebrow">Toplam varlığın</div><div class="total" id="total">₺ —</div><div class="meta" id="updated">Hesaplama için miktarlarını gir</div></section>
+<div class="section">Altın varlıkların</div><section class="card">
+<div class="item"><div class="coin">GR</div><div class="details"><div class="name">Gram altın</div><div class="price" id="p-gram">Alış: —</div></div><input class="qty" inputmode="decimal" type="number" min="0" step="0.01" id="gram" placeholder="0"></div>
+<div class="item"><div class="coin">Ç</div><div class="details"><div class="name">Çeyrek altın</div><div class="price" id="p-ceyrek">Alış: —</div></div><input class="qty" inputmode="decimal" type="number" min="0" step="1" id="ceyrek" placeholder="0"></div>
+<div class="item"><div class="coin">Y</div><div class="details"><div class="name">Yarım altın</div><div class="price" id="p-yarim">Alış: —</div></div><input class="qty" inputmode="decimal" type="number" min="0" step="1" id="yarim" placeholder="0"></div>
+<div class="item"><div class="coin">T</div><div class="details"><div class="name">Tam altın</div><div class="price" id="p-tam">Alış: —</div></div><input class="qty" inputmode="decimal" type="number" min="0" step="1" id="tam" placeholder="0"></div>
+</section>
+<div class="section">Döviz varlıkların</div><section class="card currency">
+<div class="item"><div class="coin">$</div><div class="details"><div class="name">Amerikan doları</div><div class="price" id="p-usd">Alış: —</div></div><input class="qty" inputmode="decimal" type="number" min="0" step="0.01" id="usd" placeholder="0"></div>
+<div class="item"><div class="coin">€</div><div class="details"><div class="name">Euro</div><div class="price" id="p-eur">Alış: —</div></div><input class="qty" inputmode="decimal" type="number" min="0" step="0.01" id="eur" placeholder="0"></div>
+</section>
+<button class="btn" id="calculate">↻ Güncel fiyatlarla hesapla</button>
+<section class="result" id="result"><div class="eyebrow">Varlık dağılımı</div><div id="rows"></div></section>
+<div class="status" id="status">Fiyatlar hesapla tuşuna basınca güncellenir.</div>
+<a class="source" href="https://turkpidya.com/tr/gelistiriciler/" target="_blank" rel="noopener">Fiyat veri kaynağı: Turkpidya</a>
+<p class="note">Altın fiyatları BigPara alış kotasyonudur. Dolar ve Euro için TCMB banknot alış kuru kullanılır; döviz bürosu veya kuyumcu fiyatı farklı olabilir. Altın verisi anahtarsız kullanımda 20 dakikaya kadar önbellekli olabilir; döviz kuru iş günlerinde güncellenir. Bu uygulama bilgilendirme ve kişisel hesaplama amaçlıdır.</p>
+<div class="foot">Birikimim · Verilerin bu cihazda saklanır</div>
+<script>
+const ids=['gram','ceyrek','yarim','tam','usd','eur'];
+const fmt=n=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:2}).format(n||0);
+const num=id=>Math.max(0,Number(String(document.getElementById(id).value).replace(',','.'))||0);
+function save(){const d={};ids.forEach(id=>d[id]=document.getElementById(id).value);try{localStorage.setItem('birikimim-inputs',JSON.stringify(d))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem('birikimim-inputs')||'{}');ids.forEach(id=>{if(d[id]!==undefined)document.getElementById(id).value=d[id]})}catch(e){}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',save));
+let lastPrices=null;
+async function getJSON(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error('Veri servisi yanıt vermedi ('+r.status+')');return r.json()}
+async function calculate(){const btn=document.getElementById('calculate'),status=document.getElementById('status');save();btn.disabled=true;btn.textContent='Fiyatlar alınıyor…';status.textContent='Güncel alış fiyatları getiriliyor.';
+try{
+const [gold,usd,eur]=await Promise.all([getJSON('https://turkpidya.com/wp-json/turkpidya-data/v1/gold?category=all'),getJSON('https://turkpidya.com/wp-json/turkpidya-data/v1/fx/USD'),getJSON('https://turkpidya.com/wp-json/turkpidya-data/v1/fx/EUR')]);
+const arr=gold.prices||gold.data||[];const find=(...keys)=>{const x=arr.find(v=>keys.includes(v.type)||keys.includes(v.code));return x?Number(x.buy??x.alis??x.buying):null};
+const p={gram:find('gram_24k','gram'),ceyrek:find('ceyrek','quarter'),yarim:find('yarim','half'),tam:find('tam','full'),usd:Number(usd.rate?.banknote_buying??usd.rate?.forex_buying??usd.banknote_buying??usd.forex_buying),eur:Number(eur.rate?.banknote_buying??eur.rate?.forex_buying??eur.banknote_buying??eur.forex_buying)};
+if(Object.values(p).some(v=>!Number.isFinite(v)||v<=0))throw new Error('Bazı fiyatlar alınamadı. Biraz sonra tekrar deneyin.');
+lastPrices=p;
+const names={gram:'Gram altın',ceyrek:'Çeyrek altın',yarim:'Yarım altın',tam:'Tam altın',usd:'Dolar',eur:'Euro'};let sum=0,html='';for(const id of ids){const val=num(id)*p[id];sum+=val;document.getElementById('p-'+id).textContent='Alış: '+fmt(p[id])+(id==='usd'||id==='eur'?' / adet':' / adet');html+=`<div class="rrow"><span>${names[id]} · ${num(id).toLocaleString('tr-TR')}</span><span>${fmt(val)}</span></div>`}
+document.getElementById('total').textContent=fmt(sum);document.getElementById('rows').innerHTML=html+`<div class="rrow grand"><span>TOPLAM</span><span>${fmt(sum)}</span></div>`;document.getElementById('result').style.display='block';const t=new Date();document.getElementById('updated').textContent='Son hesaplama: '+t.toLocaleDateString('tr-TR')+' '+t.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});status.textContent='Fiyatlar başarıyla güncellendi.';
+}catch(e){status.textContent='Fiyat alınamadı: '+e.message+'. İnternet bağlantını kontrol edip tekrar dene.';if(lastPrices){status.textContent+=' Önceki fiyatlarla son hesaplama ekranda korunuyor.'}}
+finally{btn.disabled=false;btn.textContent='↻ Güncel fiyatlarla hesapla'}}
+document.getElementById('calculate').addEventListener('click',calculate);
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
